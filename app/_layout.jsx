@@ -1,0 +1,26 @@
+import {  StyleSheet} from 'react-native'
+import { StatusBar } from 'expo-status-bar'
+import { Stack } from 'expo-router'
+import { Provider } from 'react-redux'
+import store from '../redux/store'
+import AppHeader from './AppHeader'
+import { SafeAreaView } from 'react-native-safe-area-context'
+
+const RootLayout = () => {
+  return (
+    <Provider store={store}>
+      <SafeAreaView style={{flex:1}}>
+         <StatusBar value='auto' />
+      <Stack
+      screenOptions={{headerShown:false}}
+      >
+      </Stack>
+      </SafeAreaView>
+   </Provider>
+   
+  )
+}
+
+export default RootLayout
+
+const styles = StyleSheet.create({})
