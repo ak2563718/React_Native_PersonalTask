@@ -7,7 +7,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { Checkbox } from 'expo-checkbox'
 import Spacer from '../../components/Spacer'
 
-const TaskCard = ({ complete=false, name, date='14th Dec',time, typeofWork }) => {
+const TaskCard = ({ complete=false, name, date='14th Dec',time, category }) => {
   const [checked, setChecked] = useState(false)
   return (
     <ThemedView style={styles.taskCard}>
@@ -33,7 +33,7 @@ const TaskCard = ({ complete=false, name, date='14th Dec',time, typeofWork }) =>
 
       <View style={styles.categoryBadge}>
         <ThemedText style={styles.categoryText}>
-          {typeofWork}
+          {category}
         </ThemedText>
       </View>
     </ThemedView>
@@ -41,17 +41,15 @@ const TaskCard = ({ complete=false, name, date='14th Dec',time, typeofWork }) =>
 };
 
 const home = () => {
-  const [isChecked, setIsChecked] = useState(false)
-
   const tasks = [
-    { id: 1, name: "Task 1", time: "10:00 AM", typeofWork: "Personal", complete: true},
-    { id: 2, name: "Task 2", time: "11:00 AM", typeofWork: "Personal", complete: true},
-    { id: 3, name: "Task 3", time: "12:00 AM", typeofWork: "Personal", complete: true},
-    { id: 4, name: "Task 4", time: "11:00 AM", typeofWork: "Personal", complete: true},
-    { id: 5, name: "Task 5", time: "1:00 AM", typeofWork: "Personal", complete: true},
-    { id: 6, name: "Task 6", time: "12:00 AM", typeofWork: "Personal", complete: true},
-    { id: 7, name: "Task 7", time: "11:00 AM", typeofWork: "Personal", complete: true},
-    { id: 8, name: "Task 8", time: "1:00 AM", typeofWork: "Personal", complete: true},
+    { id: 1, name: "Task 1", time: "10:00 AM", category: "Personal", complete: true},
+    { id: 2, name: "Task 2", time: "11:00 AM", category: "Personal", complete: true},
+    { id: 3, name: "Task 3", time: "12:00 AM", category: "Personal", complete: true},
+    { id: 4, name: "Task 4", time: "11:00 AM", category: "Personal", complete: true},
+    { id: 5, name: "Task 5", time: "1:00 AM", category: "Personal", complete: true},
+    { id: 6, name: "Task 6", time: "12:00 AM", category: "Personal", complete: true},
+    { id: 7, name: "Task 7", time: "11:00 AM", category: "Personal", complete: true},
+    { id: 8, name: "Task 8", time: "1:00 AM", category: "Personal", complete: true},
   ]
   return (
   <ThemedView style={{ flex: 1, paddingHorizontal: 18, paddingTop: 12 }}>
@@ -153,7 +151,7 @@ const home = () => {
         complete={task.complete}
         name={task.name}
         time={task.time}
-        typeofWork={task.typeofWork}
+        category={task.category}
       />
     ))}
     </ScrollView>
