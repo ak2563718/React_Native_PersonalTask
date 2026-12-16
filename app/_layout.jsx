@@ -5,17 +5,20 @@ import { Provider } from 'react-redux'
 import store from '../redux/store'
 import AppHeader from './AppHeader'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import AuthCheck from '../components/AuthCheck'
 
 const RootLayout = () => {
   return (
     <Provider store={store}>
-      <SafeAreaView style={{flex:1}}>
-         <StatusBar value='auto' />
-      <Stack
-      screenOptions={{headerShown:false}}
-      >
-      </Stack>
-      </SafeAreaView>
+      <AuthCheck>
+          <SafeAreaView style={{flex:1}}>
+            <StatusBar value='auto' />
+              <Stack
+              screenOptions={{headerShown:false}}
+              >
+              </Stack>
+          </SafeAreaView>
+      </AuthCheck>
    </Provider>
    
   )

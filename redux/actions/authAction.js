@@ -2,7 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit'
 import axios from 'axios';
 import * as SecureStore from 'expo-secure-store'
 
-const baseUri = 'http://{localhost}:4000/api';
+const baseUri = 'http://10.62.246.104:4000/api';
 
 // 1. User Register Thunk
 export const userRegister = createAsyncThunk(
@@ -25,6 +25,11 @@ export const userLogin = createAsyncThunk(
     'user/login',
     async(form, { rejectWithValue })=>{
         try {
+            const token = await SecureStore.getItemAsync('refreshToken');
+            if(token){
+                console.log(token)
+                return rejectWithValue("User Session Already Created")
+            }
             const { data } = await axios.post(`${baseUri}/login`, form, {
                 headers:{'Content-Type':'application/json'},
                 withCredentials:true,
@@ -40,9 +45,9 @@ export const userLogin = createAsyncThunk(
 // 3. User logout Thunk
 export const userLogout = createAsyncThunk(
     'user/logout',
-    async(refreshToken, { rejectWithValue })=>{
+    async({refreshToken}, { rejectWithValue })=>{
         try {
-            const { data } = await axios.post(`${baseUri}/logout`, refreshToken,{
+            const { data } = await axios.post(`${baseUri}/logout`, {refreshToken},{
                 withCredentials:true,
                 headers:{'Content-Type':'application/json'},
             })
@@ -57,10 +62,9 @@ export const userLogout = createAsyncThunk(
 // 4. refreshToken rotation Thunk
 export const userRefreshToken = createAsyncThunk(
     'user/refreshToken',
-    async( refreshToken, { rejectWithValue})=>{
+    async( {refreshToken}, { rejectWithValue})=>{
         try {
-            await SecureStore.deleteItemAsync('refreshToken');
-            const { data } = await axios.post(`${baseUri}/refresh-token`, refreshToken, {
+            const { data } = await axios.post(`${baseUri}/refresh-token`, {refreshToken}, {
                 withCredentials:true,
                 headers:{'Content-Type':'application/json'},
             })

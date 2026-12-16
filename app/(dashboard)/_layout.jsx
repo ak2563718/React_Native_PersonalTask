@@ -2,11 +2,13 @@ import { Ionicons } from '@expo/vector-icons'
 import { Tabs } from 'expo-router'
 import { useSelector } from 'react-redux'
 import { THEMES } from '../../constant/Colors';
+import UserOnly from '../../components/UserOnly';
 
 const DashboardLayout = () => {
-    const { themeColor } = useSelector((state)=>state.general);
-    const theme = THEMES[themeColor];
+  const { themeColor } = useSelector((state)=>state.general);
+  const theme = THEMES[themeColor];
   return (
+    <UserOnly>
     <Tabs
     screenOptions={{
     headerShown: false,
@@ -41,6 +43,7 @@ const DashboardLayout = () => {
                  <Ionicons name='person' size={20} color={focused?theme.iconFocusedColor:theme.iconColor}/>
             )}}/>
     </Tabs>
+  </UserOnly>
   )
 }
 

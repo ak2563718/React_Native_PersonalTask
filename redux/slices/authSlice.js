@@ -7,14 +7,18 @@ const initialState={
     message:null,
     error:null,
     loading:false,
-    userLogin:false,
+    islogin:false,
     accessToken:null,
 }
 
 const authSlice = createSlice({
     name:"auth",
     initialState,
-    reducers:()=>{},
+    reducers:{
+        setAccessToken:(state,action)=>{
+            state.accessToken = action.payload;
+        }
+    },
     extraReducers:(builder)=>{
 
         // 1. user Register
@@ -39,7 +43,7 @@ const authSlice = createSlice({
             state.loading = false;
             state.message = action.payload.message;
             state.user = action.payload.data;
-            state.userLogin = true;
+            state.islogin = true;
             state.accessToken = action.payload.accessToken;
         }).addCase(userLogin.rejected,(state,action)=>{
             state.loading = false;
@@ -54,7 +58,8 @@ const authSlice = createSlice({
         }).addCase(userLogout.fulfilled,(state,action)=>{
             state.loading = false;
             state.message = action.payload.message;
-            state.userLogin = false;
+            state.islogin = false;
+            state.user = {};
         }).addCase(userLogout.rejected,(state,action)=>{
             state.error = action.payload;
             state.loading = false;
@@ -69,6 +74,7 @@ const authSlice = createSlice({
             state.loading = false;
             state.message = action.payload.message;
             state.accessToken = action.payload.accessToken;
+            state.islogin = true;
             state.user = action.payload.data;
         }).addCase(userRefreshToken.rejected,(state,action)=>{
             state.loading = false;
@@ -77,4 +83,5 @@ const authSlice = createSlice({
     }
 });
 
+export const { setAccessToken } = authSlice.actions;
 export default authSlice.reducer;

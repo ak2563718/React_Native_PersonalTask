@@ -14,11 +14,28 @@ import ThemedButton from '../../components/ThemedButton';
 import ThemedText from '../../components/ThemedText';
 import ThemedInput from '../../components/ThemedInput';
 import Spacer from '../../components/Spacer';
+import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { userLogin } from '../../redux/actions/authAction';
+import GuestOnly from '../../components/GuestOnly';
 
 
 const Login = () => {
+  const [ email, setEmail ] = useState('');
+  const [ password, setPassword] = useState('');
+  const dispatch = useDispatch();
+  const { user, islogin, message, error } = useSelector((state)=>state.auth)
 
+  const handleLogin =()=>{
+    const form ={
+      email,
+      password
+    }
+    dispatch(userLogin(form))
+  }
+ 
   return (
+    <GuestOnly>
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
       <ThemedView style={styles.container}>
 
@@ -47,6 +64,8 @@ const Login = () => {
             <ThemedInput
               style={styles.input}
               placeholder="Enter your email"
+              value = {email}
+              onChangeText = {setEmail}
             />
 
             <Spacer height={20} />
@@ -58,6 +77,8 @@ const Login = () => {
             <ThemedInput
               style={styles.input}
               placeholder="Enter your password"
+              value={password}
+              onChangeText={setPassword}
             />
 
             <Spacer height={12} />
@@ -75,7 +96,7 @@ const Login = () => {
             <Spacer height={28} />
 
             {/* Login Button */}
-            <ThemedButton>
+            <ThemedButton onPress={handleLogin}>
               <ThemedText button style={styles.buttonText}>
                 Login
               </ThemedText>
@@ -104,6 +125,7 @@ const Login = () => {
         </View>
       </ThemedView>
     </TouchableWithoutFeedback>
+    </GuestOnly>
   );
 };
 

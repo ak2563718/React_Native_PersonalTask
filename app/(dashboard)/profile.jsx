@@ -1,17 +1,24 @@
-
-
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useDispatch, useSelector } from 'react-redux';
+import * as SecureStore from 'expo-secure-store'
 
 import ThemedView from '../../components/ThemedView';
 import ThemedText from '../../components/ThemedText';
 import Spacer from '../../components/Spacer';
 import { toggleTheme } from '../../redux/slices/generalSlices';
+import { userLogout } from '../../redux/actions/authAction';
 
 const Profile = () => {
   const { themeColor } = useSelector((state) => state.general);
   const dispatch = useDispatch();
+  
+  const handlLogout =async()=>{
+    console.log('clicked')
+     const refreshToken = await SecureStore.getItemAsync("refreshToken");
+     if (!refreshToken) return;
+     dispatch(userLogout({refreshToken}))
+  }
 
   // Theme colors
   const palettes = {
@@ -118,6 +125,8 @@ const Profile = () => {
       secondary: '#C4B5FD',
     },
   ];
+
+ 
 
   return (
     <ThemedView style={[styles.container, { backgroundColor: theme.background }]}>
@@ -389,6 +398,7 @@ const Profile = () => {
 
         {/* Logout */}
         <Pressable
+          onPress={handlLogout}
           style={[
             styles.logoutButton,
             { backgroundColor: theme.logoutBg },

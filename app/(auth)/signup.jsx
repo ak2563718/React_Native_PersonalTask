@@ -5,8 +5,34 @@ import ThemedInput from '../../components/ThemedInput'
 import ThemedText from '../../components/ThemedText'
 import ThemedView from '../../components/ThemedView'
 import Spacer from '../../components/Spacer'
-import { Link } from 'expo-router'
+import { Link, useRouter } from 'expo-router'
+import { useDispatch, useSelector } from 'react-redux'
+import { useState } from 'react'
+import { userRegister } from '../../redux/actions/authAction'
 const signup = () => {
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const { message, error } = useSelector((state)=>state.auth);
+  const dispatch = useDispatch();
+  const router = useRouter()
+
+  const handleRegister =async()=>{
+    try {
+        const form ={
+          name,
+          email,
+          password,
+        }
+        const res = await dispatch(userRegister(form)).unwrap();
+        if(res){
+          router.replace('/login')
+        }
+    } catch (error) {
+       console.log(error)
+    }
+  }
+
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <ThemedView style={styles.contaier}>
@@ -27,18 +53,18 @@ const signup = () => {
                     <ThemedText style={styles.label}>
                         Name:
                     </ThemedText>
-                    <ThemedInput style={styles.input} placeholder='Enter your name'/>
+                    <ThemedInput value={name} onChangeText={setName} style={styles.input} placeholder='Enter your name'/>
 
                     <Spacer height={20}/>
                     <ThemedText style={styles.label}>Email</ThemedText>
-                    <ThemedInput style={styles.input} placeholder='Enter your email'/>
+                    <ThemedInput value={email} onChangeText={setEmail} style={styles.input} placeholder='Enter your email'/>
 
                     <Spacer height={20}/>
                     <ThemedText style={styles.label}>Password</ThemedText>
-                    <ThemedInput style={styles.input} placeholder="Enter your password"/>
+                    <ThemedInput value={password} onChangeText={setPassword} style={styles.input} placeholder="Enter your password"/>
                   
                     <Spacer height={28} />
-                    <ThemedButton>
+                    <ThemedButton onPress={handleRegister}>
                         <ThemedText style={styles.buttonText}>
                             Signup
                         </ThemedText>
