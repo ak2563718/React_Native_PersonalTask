@@ -1,3 +1,4 @@
+import '../lib/interceptor'
 import {  StyleSheet} from 'react-native'
 import { StatusBar } from 'expo-status-bar'
 import { Stack } from 'expo-router'
