@@ -79,3 +79,19 @@ export const toggleTask = createAsyncThunk(
         }
     }
 )
+
+// 6. Get Single Task
+export const getTask = createAsyncThunk(
+    'get/singleTask',
+    async(id , { rejectWithValue } )=>{
+        try {
+            const { data } = await api.get(`/task/${id}`,{
+                headers:{'Content-Type':'application/json'},
+                withCredentials:true,
+            })
+            return data;
+        } catch (error) {
+            return rejectWithValue(error.response.data.message || error.message || "something went wrong")
+        }
+    }
+)
