@@ -14,7 +14,6 @@ export const addTask = createAsyncThunk(
                 },
                 withCredentials:true,
             })
-            console.log(data);
             return data;
         } catch (error) {
             return rejectWithValue(error.response.data.message || error.message || "something went wrong")
@@ -31,6 +30,7 @@ export const getUserTask = createAsyncThunk(
                 headers:{'Content-Type':'application/json'},
                 withCredentials:true,
             })
+            return data;
         } catch (error) {
             return rejectWithValue(error.response.data.message || error.message || 'something went wrong')
         }

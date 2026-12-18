@@ -1,56 +1,160 @@
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 
-import  { useState } from 'react'
+import  { useEffect, useState } from 'react'
 import ThemedView from '../../components/ThemedView'
 import ThemedText from '../../components/ThemedText'
 import { Ionicons } from '@expo/vector-icons'
 import { Checkbox } from 'expo-checkbox'
 import Spacer from '../../components/Spacer'
+import { useDispatch, useSelector } from 'react-redux'
+import { deleteTask, getUserTask } from '../../redux/actions/taskAction'
+import DeleteConfirmation from '../../components/DeleteConfirmation'
+import TaskDetailsOverlay from './TaskDetailsOverlay'
 
-const TaskCard = ({ complete=false, name, date='14th Dec',time, category }) => {
+const TaskCard = ({ task, openMenuId, onMenuToggle }) => {
+  const isMenuOpen = openMenuId === task.id;
   const [checked, setChecked] = useState(false)
+  const [showDeleteModel, setShowDeleteModel] = useState(false)
+  const [showTask, setShowTask] = useState(false)
+  const dispatch = useDispatch()
+
+  const handleDelete=async()=>{
+    try {
+      const res = await dispatch(deleteTask(task.id)).unwrap();
+      setShowDeleteModel(false)
+    } catch (error) {
+      console.log(error)
+    }
+  }
   return (
     <ThemedView style={styles.taskCard}>
       <Pressable onPress={()=>setChecked(!checked)}>
-        <Checkbox  value={complete} size={20}  />
+        <Checkbox  value={task.complete} size={20}  />
       </Pressable>
       <View style={styles.taskDetails}>
         <ThemedText style={styles.taskName}>
-          {name}
+          {task.name}
         </ThemedText>
 
         <View style={styles.timeContainer}>
           <Ionicons name='calendar-outline' size={14} color="#A78BFA" />
           <ThemedText style={styles.taskTime}>
-            {date}
+            {task.date}
           </ThemedText>
           <Ionicons name="time-outline" size={14} color="#A78BFA" />
           <ThemedText style={styles.taskTime}>
-            {time}
+            {task.time}
           </ThemedText>
         </View>
       </View>
 
       <View style={styles.categoryBadge}>
         <ThemedText style={styles.categoryText}>
-          {category}
+          {task.category}
         </ThemedText>
+      </View>
+
+     {/*toggle menu*/}
+      <View style={{ position: "relative", alignItems: "flex-end" }}>
+        <Pressable
+          onPress={() => onMenuToggle(task.id)}
+          style={{ padding: 5 }}
+        >
+          <Ionicons
+            name="ellipsis-vertical"
+            size={18}
+            color="#8B5CF6"
+          />
+        </Pressable>
+
+        {isMenuOpen && (
+          <View
+            style={{
+              position: "absolute",
+              top: 30,
+              right: 0,
+              width: 140,
+              backgroundColor: "#FFFFFF",
+              borderRadius: 12,
+              paddingVertical: 6,
+              elevation: 5,
+              shadowColor: "#000",
+              shadowOffset: { width: 0, height: 3 },
+              shadowOpacity: 0.12,
+              shadowRadius: 5,
+              zIndex: 100,
+            }}
+          >
+            {/* View option */}
+            <Pressable
+              onPress={() => {
+                setShowTask(true);
+                onMenuToggle(null);
+                // Navigate to task overview
+              }}
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                padding: 12,
+                gap: 10,
+              }}
+            >
+              <Ionicons name="eye-outline" size={18} color="#8B5CF6" />
+              <Text style={{ color: "#333", fontSize: 14 }}>View</Text>
+            </Pressable>
+
+            <View
+              style={{
+                height: 1,
+                backgroundColor: "#F1EAFE",
+                marginHorizontal: 10,
+              }}
+            />
+
+            {/* Delete option */}
+            <Pressable
+              onPress={() => {
+                setShowDeleteModel(true);
+                onMenuToggle(null);
+                // Dispatch delete task action
+              }}
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                padding: 12,
+                gap: 10,
+              }}
+            >
+              <Ionicons name="trash-outline" size={18} color="#EF4444" />
+              <Text style={{ color: "#EF4444", fontSize: 14 }}>Delete</Text>
+            </Pressable>
+          </View>
+        )}
+        <DeleteConfirmation visible={showDeleteModel} onCancel={()=>setShowDeleteModel(false)} onConfirm={handleDelete}/>
+        <TaskDetailsOverlay visible={showTask} task={task} onClose={()=>setShowTask(false)}/>
       </View>
     </ThemedView>
   );
 };
 
 const home = () => {
-  const tasks = [
-    { id: 1, name: "Task 1", time: "10:00 AM", category: "Personal", complete: true},
-    { id: 2, name: "Task 2", time: "11:00 AM", category: "Personal", complete: true},
-    { id: 3, name: "Task 3", time: "12:00 AM", category: "Personal", complete: true},
-    { id: 4, name: "Task 4", time: "11:00 AM", category: "Personal", complete: true},
-    { id: 5, name: "Task 5", time: "1:00 AM", category: "Personal", complete: true},
-    { id: 6, name: "Task 6", time: "12:00 AM", category: "Personal", complete: true},
-    { id: 7, name: "Task 7", time: "11:00 AM", category: "Personal", complete: true},
-    { id: 8, name: "Task 8", time: "1:00 AM", category: "Personal", complete: true},
-  ]
+  const { tasks } = useSelector((state)=>state.task);
+  const dispatch = useDispatch()
+  useEffect(()=>{
+    const task = async()=>{
+      try {
+        const res = await dispatch(getUserTask()).unwrap();
+      } catch (error) {
+        console.log(error)
+      }
+    }
+    task()
+  },[])
+
+  const [openMenuId, setOpenMenuId] = useState(null);
+  const handleMenuId =(id)=>{
+    setOpenMenuId((prev)=>prev === id ?null:id)
+  }
   return (
   <ThemedView style={{ flex: 1, paddingHorizontal: 18, paddingTop: 12 }}>
     <ScrollView showsVerticalScrollIndicator={false}>
@@ -148,10 +252,9 @@ const home = () => {
     {tasks.map((task) => (
       <TaskCard
         key={task.id}
-        complete={task.complete}
-        name={task.name}
-        time={task.time}
-        category={task.category}
+        task={task}
+        openMenuId={openMenuId}
+        onMenuToggle={handleMenuId}
       />
     ))}
     </ScrollView>

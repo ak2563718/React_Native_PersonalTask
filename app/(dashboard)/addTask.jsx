@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useReducer, useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -16,9 +16,11 @@ import ThemedInput from '../../components/ThemedInput';
 import Spacer from '../../components/Spacer';
 import { useDispatch, useSelector } from 'react-redux';
 import { addTask } from '../../redux/actions/taskAction';
+import { useRouter } from 'expo-router'
 
 const AddTask = () => {
   const [taskTitle, setTaskTitle] = useState('');
+  const router = useRouter()
 
   const [date, setDate] = useState(new Date());
   const [showDate, setShowDate] = useState(false);
@@ -71,13 +73,12 @@ const AddTask = () => {
 
   const dispatch = useDispatch();
   const { accessToken } = useSelector((state)=>state.auth)
+  
   const handleAddTask = async() => {
     if (!taskTitle.trim()) {
       console.log('Please enter a task title');
       return;
     }
-
-
     const form = {
       name: taskTitle.trim(),
       date:formatDate(date),
@@ -85,10 +86,9 @@ const AddTask = () => {
       description:note,
       category:selectedCategory,
     };
-    console.log(accessToken)
     try {
        const res = await dispatch(addTask(form)).unwrap();
-       console.log(res.data)
+       router.replace('/home')
     } catch (error) {
        console.log(error)
     }

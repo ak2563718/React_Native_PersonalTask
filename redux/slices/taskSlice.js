@@ -23,7 +23,7 @@ const taskSlice = createSlice({
         }).addCase(addTask.fulfilled,(state, action)=>{
             state.loading = false;
             state.message = action.payload.message;
-            state.tasks.push(...action.payload.data);
+            state.tasks.unshift(action.payload.data);
         }).addCase(addTask.rejected, (state, action)=>{
             state.loading = false;
             state.error = action.payload;
@@ -65,7 +65,7 @@ const taskSlice = createSlice({
         }).addCase(deleteTask.fulfilled, (state, action)=>{
             state.loading = false;
             state.message = action.payload.message;
-            state.task = state.task.filter((t)=>t.id !== action.payload.data.id)
+            state.tasks = state.tasks.filter((t)=>t.id !== action.payload.data.id)
         }).addCase(deleteTask.rejected,(state,action)=>{
             state.loading = false;
             state.error = action.payload;
