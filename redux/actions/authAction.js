@@ -2,7 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit'
 import axios from 'axios';
 import * as SecureStore from 'expo-secure-store'
 
-const baseUri = 'http://10.62.246.104:4000/api';
+const baseUri = EXPO_PUBLIC_API_URL;
 
 // 1. User Register Thunk
 export const userRegister = createAsyncThunk(

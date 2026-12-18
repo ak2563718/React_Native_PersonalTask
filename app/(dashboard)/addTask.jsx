@@ -14,6 +14,8 @@ import ThemedView from '../../components/ThemedView';
 import ThemedText from '../../components/ThemedText';
 import ThemedInput from '../../components/ThemedInput';
 import Spacer from '../../components/Spacer';
+import { useDispatch } from 'react-redux';
+import { addTask } from '../../redux/actions/taskAction';
 
 const AddTask = () => {
   const [taskTitle, setTaskTitle] = useState('');
@@ -23,6 +25,7 @@ const AddTask = () => {
 
   const [time, setTime] = useState(new Date());
   const [showTime, setShowTime] = useState(false);
+  const [note, setNote] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('personal');
 
   const categories = [
@@ -43,7 +46,7 @@ const AddTask = () => {
   };
 
   const formatTime = (value) => {
-    return value.toLocaleTimeString([], {
+    return value.toLocaleTimeString('en-IN', {
       hour: '2-digit',
       minute: '2-digit',
     });
@@ -65,26 +68,28 @@ const AddTask = () => {
     }
   };
 
-  const handleAddTask = () => {
+  const dispatch = useDispatch();
+  const handleAddTask = async() => {
     if (!taskTitle.trim()) {
       console.log('Please enter a task title');
       return;
     }
 
-    const taskDateTime = new Date(date);
-    taskDateTime.setHours(
-      time.getHours(),
-      time.getMinutes(),
-      0,
-      0
-    );
 
     const newTask = {
-      title: taskTitle.trim(),
-      dateTime: taskDateTime,
+      name: taskTitle.trim(),
+      date:formatDate(date),
+      time: formatTime(time),
+      description:note,
+      category:selectedCategory,
     };
 
-    console.log(newTask);
+    try {
+       const res = await dispatch(addTask(newTask)).unwrap();
+       console.log(res.data)
+    } catch (error) {
+       console.log(error)
+    }
   };
 
   return (
@@ -184,6 +189,8 @@ const AddTask = () => {
             <ThemedInput
                 placeholder="Add some details about your task..."
                 multiline
+                value={note}
+                onChangeText={setNote}
                 numberOfLines={4}
                 textAlignVertical="top"
                 style={styles.notesInput}
