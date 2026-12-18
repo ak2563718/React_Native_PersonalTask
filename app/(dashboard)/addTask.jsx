@@ -5,6 +5,7 @@ import {
   View,
   Pressable,
   ScrollView,
+  ActivityIndicator,
 } from 'react-native';
 
 import { Ionicons } from '@expo/vector-icons';
@@ -72,7 +73,7 @@ const AddTask = () => {
   };
 
   const dispatch = useDispatch();
-  const { accessToken } = useSelector((state)=>state.auth)
+  const { loading } = useSelector((state)=>state.task)
   
   const handleAddTask = async() => {
     if (!taskTitle.trim()) {
@@ -200,91 +201,98 @@ const AddTask = () => {
         </View>
 
         <View style={styles.inputGroup}>
-  <ThemedText style={styles.label}>Category</ThemedText>
+      <ThemedText style={styles.label}>Category</ThemedText>
 
-  <View style={styles.categoryGrid}>
-    {categories.map((item) => {
-      const selected = selectedCategory === item.id;
+      <View style={styles.categoryGrid}>
+        {categories.map((item) => {
+          const selected = selectedCategory === item.id;
 
-      return (
-        <Pressable
-          key={item.id}
-          onPress={() => setSelectedCategory(item.id)}
-          style={[
-            styles.categoryCard,
-            {
-              backgroundColor: item.bg,
-              borderColor: selected ? item.color : 'transparent',
-            },
-          ]}
-        >
-          <Ionicons
-            name={item.icon}
-            size={23}
-            color={item.color}
-          />
+          return (
+            <Pressable
+              key={item.id}
+              onPress={() => setSelectedCategory(item.id)}
+              style={[
+                styles.categoryCard,
+                {
+                  backgroundColor: item.bg,
+                  borderColor: selected ? item.color : 'transparent',
+                },
+              ]}
+            >
+              <Ionicons
+                name={item.icon}
+                size={23}
+                color={item.color}
+              />
 
-          <ThemedText style={{ color: item.color, fontWeight: '600' }}>
-            {item.name}
-          </ThemedText>
+              <ThemedText style={{ color: item.color, fontWeight: '600' }}>
+                {item.name}
+              </ThemedText>
 
-          {selected && (
-            <Ionicons
-              name="checkmark-circle"
-              size={17}
-              color={item.color}
-              style={styles.categoryCheck}
+              {selected && (
+                <Ionicons
+                  name="checkmark-circle"
+                  size={17}
+                  color={item.color}
+                  style={styles.categoryCheck}
+                />
+              )}
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+
+              {/* Add Task Button */}
+              <Pressable
+                style={styles.addButton}
+                onPress={handleAddTask}
+              >
+                {!loading ?
+                (
+                  <>
+                  <Ionicons
+                  name="add-circle-outline"
+                  size={21}
+                  color="#FFFFFF"
+                />
+
+                <ThemedText style={styles.buttonText}>
+                  Add Task
+                </ThemedText>
+                </>
+                ):(
+                  <ActivityIndicator size='small' color='#fff' />
+                )}
+              </Pressable>
+
+            </View>
+
+            <Spacer height={30} />
+          </ScrollView>
+
+          {/* Date Picker */}
+          {showDate && (
+            <DateTimePicker
+              value={date}
+              mode="date"
+              display="default"
+              minimumDate={new Date()}
+              onChange={handleDateChange}
             />
           )}
-        </Pressable>
-      );
-    })}
-  </View>
-</View>
 
-          {/* Add Task Button */}
-          <Pressable
-            style={styles.addButton}
-            onPress={handleAddTask}
-          >
-            <Ionicons
-              name="add-circle-outline"
-              size={21}
-              color="#FFFFFF"
+          {/* Time Picker */}
+          {showTime && (
+            <DateTimePicker
+              value={time}
+              mode="time"
+              display="default"
+              onChange={handleTimeChange}
             />
+          )}
 
-            <ThemedText style={styles.buttonText}>
-              Add Task
-            </ThemedText>
-          </Pressable>
-
-        </View>
-
-        <Spacer height={30} />
-      </ScrollView>
-
-      {/* Date Picker */}
-      {showDate && (
-        <DateTimePicker
-          value={date}
-          mode="date"
-          display="default"
-          minimumDate={new Date()}
-          onChange={handleDateChange}
-        />
-      )}
-
-      {/* Time Picker */}
-      {showTime && (
-        <DateTimePicker
-          value={time}
-          mode="time"
-          display="default"
-          onChange={handleTimeChange}
-        />
-      )}
-
-    </ThemedView>
+        </ThemedView>
   );
 };
 

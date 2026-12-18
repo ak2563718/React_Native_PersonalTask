@@ -74,7 +74,7 @@ export const toggleTask = createAsyncThunk(
     'task/toggle',
     async({id,completed}, { rejectWithValue })=>{
         try {
-            const { data } = await api.patch(`/task/${id}/toggle`,completed,{
+            const { data } = await api.patch(`/task/${id}/toggle`,{completed},{
                 headers:{'Content-Type':'application/json'},
                 withCredentials:true,
             })

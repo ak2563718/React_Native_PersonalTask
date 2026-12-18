@@ -20,12 +20,12 @@ export const THEMES = {
     title: '#0F172A',
     bgColor: '#ffffff',
     cardColor: '#FFFFFF',
-    buttonText: '#e4e0e0',
-    buttonColor: '#0F766E',
+    buttonText: '#ffff',
+    buttonColor: '#8B5CF6',
     navBackgroundColor: '#FFFFFF',
 
     iconColor: '#94A3B8',
-    iconFocusedColor: '#0F766E',
+    iconFocusedColor: '#8B5CF6',
 
     borderColor: '#43474c',
     inputBackground: '#F1F5F9',

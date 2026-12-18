@@ -1,6 +1,6 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
 
-import LightImage from '../assets/tasks-light.png';
+import LightImage from '../assets/tasks-light2.png';
 import DarkImage from '../assets/tasks-dark2.png';
 import { useSelector } from 'react-redux';
 
@@ -8,9 +8,11 @@ import ThemedView from '../components/ThemedView';
 import Spacer from '../components/Spacer';
 import ThemedButton from '../components/ThemedButton';
 import { Link, useRouter } from 'expo-router';
+import { THEMES } from '../constant/Colors';
 
 const Index = () => {
-  const { darkMode } = useSelector((state) => state.general);
+  const { themeColor } = useSelector((state) => state.general);
+  const theme = THEMES[themeColor]
   const router = useRouter();
 
   const handleStarted=()=>{
@@ -23,7 +25,7 @@ const Index = () => {
 
         {/* Illustration */}
         <Image
-          source={darkMode ? DarkImage : LightImage}
+          source={!themeColor ? DarkImage : LightImage}
           style={styles.image}
           resizeMode="contain"
         />
@@ -33,9 +35,9 @@ const Index = () => {
         {/* Heading */}
         <Text style={[
           styles.heading,
-          { color: darkMode ? '#1e7663' : '#227361' }
+          { color: theme.buttonColor }
         ]}>
-          Manage Your <Text style={{ color: darkMode ? '#49debd' : '#49debd'}}>Tasks...</Text>
+          Manage Your <Text style={{ color: themeColor ? '#c18ad7' : '#49debd'}}>Tasks...</Text>
         </Text>
 
         <Spacer height={12} />
@@ -43,7 +45,7 @@ const Index = () => {
         {/* Subtitle */}
         <Text style={[
           styles.subtitle,
-          { color: darkMode ? '#CBD5E1' : '#64748B' }
+          { color: themeColor ? '#cb9efa' : '#64748B' }
         ]}>
           Stay organized, stay focused, and take control of your day.
           {'\n'}

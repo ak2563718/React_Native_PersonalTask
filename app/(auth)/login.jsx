@@ -6,6 +6,7 @@ import {
   TouchableWithoutFeedback,
   View,
   Pressable,
+  ActivityIndicator,
 } from 'react-native';
 import { Link } from 'expo-router'
 
@@ -24,7 +25,7 @@ const Login = () => {
   const [ email, setEmail ] = useState('');
   const [ password, setPassword] = useState('');
   const dispatch = useDispatch();
-  const { user, islogin, message, error } = useSelector((state)=>state.auth)
+  const {  loading } = useSelector((state)=>state.auth)
 
   const handleLogin =()=>{
     const form ={
@@ -97,9 +98,15 @@ const Login = () => {
 
             {/* Login Button */}
             <ThemedButton onPress={handleLogin}>
-              <ThemedText button style={styles.buttonText}>
+              {loading ? (
+                <ActivityIndicator size='small' color='#fff' />
+              ):(
+                <>
+                <ThemedText button style={styles.buttonText}>
                 Login
               </ThemedText>
+              </>
+              )}
             </ThemedButton>
 
             <Spacer height={25} />

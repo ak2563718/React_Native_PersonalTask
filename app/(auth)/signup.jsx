@@ -1,4 +1,4 @@
-import { Keyboard, Pressable, StyleSheet, Text, TextInput, TouchableWithoutFeedback, View } from 'react-native'
+import { ActivityIndicator, Keyboard, Pressable, StyleSheet, Text, TextInput, TouchableWithoutFeedback, View } from 'react-native'
 
 import ThemedButton from '../../components/ThemedButton'
 import ThemedInput from '../../components/ThemedInput'
@@ -13,7 +13,7 @@ const signup = () => {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const { message, error } = useSelector((state)=>state.auth);
+  const { loading } = useSelector((state)=>state.auth);
   const dispatch = useDispatch();
   const router = useRouter()
 
@@ -65,9 +65,15 @@ const signup = () => {
                   
                     <Spacer height={28} />
                     <ThemedButton onPress={handleRegister}>
-                        <ThemedText style={styles.buttonText}>
+                        {loading ? (
+                          <ActivityIndicator size='small' color='#fff' />
+                        )
+                        :
+                        (
+                          <ThemedText style={styles.buttonText}>
                             Signup
                         </ThemedText>
+                        ) }
                     </ThemedButton>
                 <Spacer height={25}/>
                 {/* Login navigation*/}
@@ -142,7 +148,8 @@ const styles = StyleSheet.create({
   buttonText: {
     fontWeight: '500',
     fontSize: 16,
-    textAlign:'center'
+    textAlign:'center',
+    color:'#fff'
   },
 
   login: {

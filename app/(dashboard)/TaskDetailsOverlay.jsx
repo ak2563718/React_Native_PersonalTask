@@ -102,7 +102,7 @@ const TaskDetailsOverlay = ({
               style={[
                 styles.statusBox,
                 {
-                  backgroundColor: task.complete
+                  backgroundColor: task.completed
                     ? "#DCFCE7"
                     : "#FEF3C7",
                 },
@@ -110,22 +110,22 @@ const TaskDetailsOverlay = ({
             >
               <Ionicons
                 name={
-                  task.complete
+                  task.completed
                     ? "checkmark-circle"
                     : "time-outline"
                 }
                 size={20}
-                color={task.complete ? "#16A34A" : "#D97706"}
+                color={task.completed ? "#16A34A" : "#D97706"}
               />
 
               <Text
                 style={{
                   fontSize: 14,
                   fontWeight: "600",
-                  color: task.complete ? "#16A34A" : "#D97706",
+                  color: task.completed ? "#16A34A" : "#D97706",
                 }}
               >
-                {task.complete ? "Completed" : "Pending"}
+                {task.completed ? "Completed" : "Pending"}
               </Text>
             </View>
 

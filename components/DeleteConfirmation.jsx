@@ -5,14 +5,18 @@ import {
   Modal,
   Pressable,
   StyleSheet,
+  ActivityIndicator
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { useSelector } from "react-redux";
 
 const DeleteConfirmation = ({
   visible,
   onCancel,
   onConfirm,
 }) => {
+
+  const { loading } = useSelector((state)=>state.task);
   return (
     <Modal
       visible={visible}
@@ -49,7 +53,9 @@ const DeleteConfirmation = ({
               style={styles.deleteButton}
               onPress={onConfirm}
             >
-              <Text style={styles.deleteText}>Delete</Text>
+              { loading ? <ActivityIndicator size='small' color='#fff' /> :(
+                <Text style={styles.deleteText}>Delete</Text>
+              )}
             </Pressable>
           </View>
         </View>

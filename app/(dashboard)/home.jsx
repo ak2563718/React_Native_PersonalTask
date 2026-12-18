@@ -7,13 +7,12 @@ import { Ionicons } from '@expo/vector-icons'
 import { Checkbox } from 'expo-checkbox'
 import Spacer from '../../components/Spacer'
 import { useDispatch, useSelector } from 'react-redux'
-import { deleteTask, getUserTask } from '../../redux/actions/taskAction'
+import { deleteTask, getUserTask, toggleTask } from '../../redux/actions/taskAction'
 import DeleteConfirmation from '../../components/DeleteConfirmation'
 import TaskDetailsOverlay from './TaskDetailsOverlay'
 
 const TaskCard = ({ task, openMenuId, onMenuToggle }) => {
   const isMenuOpen = openMenuId === task.id;
-  const [checked, setChecked] = useState(false)
   const [showDeleteModel, setShowDeleteModel] = useState(false)
   const [showTask, setShowTask] = useState(false)
   const dispatch = useDispatch()
@@ -26,10 +25,19 @@ const TaskCard = ({ task, openMenuId, onMenuToggle }) => {
       console.log(error)
     }
   }
+  const handleCheck =async()=>{
+    const newValue = !task.completed;
+    console.log(newValue)
+    try {
+       const res = await dispatch(toggleTask({id:task.id,completed:newValue})).unwrap();
+    } catch (error) {
+       console.log(error)
+    }
+  }
   return (
     <ThemedView style={styles.taskCard}>
-      <Pressable onPress={()=>setChecked(!checked)}>
-        <Checkbox  value={task.complete} size={20}  />
+      <Pressable >
+        <Checkbox  value={task.completed} onValueChange={handleCheck} size={20}  />
       </Pressable>
       <View style={styles.taskDetails}>
         <ThemedText style={styles.taskName}>
@@ -151,6 +159,28 @@ const home = () => {
     task()
   },[])
 
+    const formatDate = (date) => {
+    const d = new Date(date);
+
+    const day = d.getDate();
+
+    const suffix =
+      day >= 11 && day <= 13
+        ? "th"
+        : day % 10 === 1
+        ? "st"
+        : day % 10 === 2
+        ? "nd"
+        : day % 10 === 3
+        ? "rd"
+        : "th";
+
+    const month = d.toLocaleString("en-US", { month: "short" });
+    const year = d.getFullYear();
+
+    return `${month} ${day}${suffix}, ${year}`;
+  };
+
   const [openMenuId, setOpenMenuId] = useState(null);
   const handleMenuId =(id)=>{
     setOpenMenuId((prev)=>prev === id ?null:id)
@@ -176,7 +206,7 @@ const home = () => {
             </ThemedText>
 
             <ThemedText style={styles.dateText}>
-              Dec 13th, 2026
+              {formatDate(Date.now())}
             </ThemedText>
           </View>
         </View>
