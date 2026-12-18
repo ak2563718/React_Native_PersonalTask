@@ -1,15 +1,20 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import api from '../../lib/api'
 
+
+const baseUri = process.env.EXPO_PUBLIC_API_URL;
 // 1. Create a Task 
 export const addTask = createAsyncThunk(
     'task/create',
     async(form, { rejectWithValue })=>{
         try {
-            const { data } = await api.post(`/task`,form,{
-                headers:{'Content-Type':"application/json"},
+            const { data } = await api.post(`${baseUri}/task`,form,{
+                headers: {
+                    'Content-Type': "application/json",
+                },
                 withCredentials:true,
             })
+            console.log(data);
             return data;
         } catch (error) {
             return rejectWithValue(error.response.data.message || error.message || "something went wrong")

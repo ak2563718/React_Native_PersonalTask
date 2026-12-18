@@ -14,7 +14,7 @@ import ThemedView from '../../components/ThemedView';
 import ThemedText from '../../components/ThemedText';
 import ThemedInput from '../../components/ThemedInput';
 import Spacer from '../../components/Spacer';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { addTask } from '../../redux/actions/taskAction';
 
 const AddTask = () => {
@@ -49,6 +49,7 @@ const AddTask = () => {
     return value.toLocaleTimeString('en-IN', {
       hour: '2-digit',
       minute: '2-digit',
+      hour12:true,
     });
   };
 
@@ -69,6 +70,7 @@ const AddTask = () => {
   };
 
   const dispatch = useDispatch();
+  const { accessToken } = useSelector((state)=>state.auth)
   const handleAddTask = async() => {
     if (!taskTitle.trim()) {
       console.log('Please enter a task title');
@@ -76,16 +78,16 @@ const AddTask = () => {
     }
 
 
-    const newTask = {
+    const form = {
       name: taskTitle.trim(),
       date:formatDate(date),
       time: formatTime(time),
       description:note,
       category:selectedCategory,
     };
-
+    console.log(accessToken)
     try {
-       const res = await dispatch(addTask(newTask)).unwrap();
+       const res = await dispatch(addTask(form)).unwrap();
        console.log(res.data)
     } catch (error) {
        console.log(error)

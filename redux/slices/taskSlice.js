@@ -99,4 +99,6 @@ const taskSlice = createSlice({
             state.error = action.payload;
         })
     }
-})
+});
+
+export default taskSlice.reducer;
